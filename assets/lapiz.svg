@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 790 76">
+<defs>
+ <linearGradient id="wood" x1="0" x2=".03" y2="1">
+ <stop stop-color="#d49960"/><stop offset=".25" stop-color="#ffdb9e"/><stop offset=".44" stop-color="#f8cf95"/><stop offset=".65" stop-color="#d79f66"/><stop offset=".95" stop-color="#ae6330"/><stop offset="1" stop-color="#8a3715"/>
+ </linearGradient>
+ <linearGradient id="tip" x1="0" x2="0" y2="1"><stop stop-color="#9f2118"/><stop offset=".36" stop-color="#f74b39"/><stop offset=".6" stop-color="#c01d14"/><stop offset="1" stop-color="#611909"/></linearGradient>
+ <linearGradient id="color" x1="0" x2="0" y2="1"><stop stop-color="#c32c17"/><stop offset=".07" stop-color="#ff5132"/><stop offset=".22" stop-color="#ff6245"/><stop offset=".245" stop-color="#ff9a79"/><stop offset=".256" stop-color="#f44024"/><stop offset=".32" stop-color="#f63320"/><stop offset=".68" stop-color="#e22714"/><stop offset=".73" stop-color="#be180c"/><stop offset=".77" stop-color="#a91609"/><stop offset=".94" stop-color="#911508"/><stop offset="1" stop-color="#5a120a"/></linearGradient>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".06 .85" numOctaves="2"/></filter>
+ <clipPath id="body"><path d="M3 35L141 2H788V74H141L3 41Z"/></clipPath>
+</defs>
+<path d="M26 30L142 2H220V74H142L26 46Z" fill="url(#wood)"/>
+<path d="M31 31L135 13L149 20L30 35Z" fill="#ffdfae" opacity=".72"/>
+<path d="M26 43L151 58L130 68Z" fill="#b0602b" opacity=".2"/>
+<path d="M40 43L169 51M70 36L161 36M67 28L131 21M46 30L113 15 M99 53L169 65" stroke="#b07346" stroke-linecap="round" stroke-width="1.6" opacity=".4"/>
+<path d="M4 35L39 26Q33 31 37 37Q32 41 39 49L4 41Q1 39 4 35" fill="url(#tip)"/>
+<path d="M141 2H788V74H141Q114 67 135 55Q79 39 134 20Q112 10 141 2Z" fill="url(#color)"/>
+<path d="M139 20H787 M138 54H787" fill="none" opacity=".5" stroke="#ffb394"/>
+<g clip-path="url(#body)"><rect width="790" height="76" filter="url(#grain)" opacity=".14" style="mix-blend-mode:multiply"/></g>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 230">
+<defs>
+ <linearGradient id="top" x1="0" x2="1" y1=".9" y2=".24">
+  <stop stop-color="#f34934"/><stop offset=".45" stop-color="#fb553e"/><stop offset="1" stop-color="#ff7960"/>
+ </linearGradient>
+ <linearGradient id="right" x2=".95" y2="1"><stop stop-color="#fd5139"/><stop offset="1" stop-color="#d11a15"/></linearGradient>
+ <linearGradient id="fold" x1="0" y1=".3" x2=".24" y2=".78"><stop stop-color="#6b1410"/><stop offset="1" stop-color="#ca281b"/></linearGradient>
+ <linearGradient id="paper" x2=".4" y2=".7"><stop stop-color="#d6261c"/><stop offset="1" stop-color="#8f100c"/></linearGradient>
+ <filter id="fibers"><feTurbulence type="fractalNoise" baseFrequency=".87" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<path d="M7 79L304 12L113 125Z" fill="url(#top)"/>
+<path d="M113 125L304 12L97 218Z" fill="url(#paper)"/>
+<path d="M304 12L97 218L147 148Z" fill="url(#fold)"/>
+<path d="M304 12L140 143L213 207Z" fill="url(#right)"/>
+<path d="M7 79L304 12L113 125 M139 143L304 12L213 207" fill="none" stroke="#ff9177" stroke-width="1.5"/>
+<path d="M111 126L302 13L122 125L98 216Z" fill="#681610" opacity=".23"/>
+<path d="M301 15L210 204L140 143" stroke="#a2201b" opacity=".32" fill="none"/>
+<path d="M7 79L304 12L213 207L147 149L97 218L113 125Z" filter="url(#fibers)" opacity=".11" style="mix-blend-mode:multiply" clip-path="polygon(2.26% 34.35%,98% 5%,68.71% 90%,47.4% 64.8%,31.3% 94.8%,36.45% 54.34%)"/>
+</svg>

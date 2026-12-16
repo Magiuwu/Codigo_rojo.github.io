@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 250">
+ <defs>
+   <linearGradient id="tinta" x1="0" x2=".14" y2="1">
+     <stop stop-color="#fc5942"/><stop offset=".44" stop-color="#ed3828"/><stop offset="1" stop-color="#d8201f"/>
+   </linearGradient>
+   <linearGradient id="vidrio" x2=".85" y2=".75">
+     <stop stop-color="#ff7960"/><stop offset=".53" stop-color="#f33c28"/><stop offset="1" stop-color="#c21b18"/>
+   </linearGradient>
+   <g id="letras" fill-rule="evenodd">
+    <path d="M124 87 Q114 98 102 106 C92 82 66 78 58 110 C48 152 77 191 106 155 L128 174 C109 208 64 216 37 179 C7 138 17 74 52 59 Q94 41 124 87Z"/>
+    <path d="M175 65 C228 57 248 178 189 186 C124 199 105 82 175 65 Z M174 91 C146 98 160 166 186 157 C210 151 199 86 174 91Z"/>
+    <path d="M182 16 L199 29 L174 53 L158 43Z"/>
+    <path d="M232 61 Q285 54 304 83 C332 127 308 189 240 187 Z M265 89 L268 155 Q297 148 285 110 Q280 91 265 89Z"/>
+    <path d="M331 66 L364 71 L358 191 L326 187 Q333 127 331 66Z"/>
+    <path d="M465 80 L446 102 C415 68 390 121 411 151 Q423 168 440 150 L439 137 L419 138 L420 115 L471 113 L468 158 C432 211 366 183 376 119 Q383 71 417 65 Q444 59 465 80Z"/>
+    <path d="M522 63 C589 52 602 185 537 193 C475 199 453 75 522 63Z M524 91 C495 96 514 174 539 163 C562 152 554 86 524 91Z"/>
+    <path d="M616 59 C700 21 745 77 693 125 L741 171 L715 196 L660 143 L669 196 L636 204 Q631 141 616 59Z M654 76 L660 111 Q694 94 683 79 Q675 68 654 76Z"/>
+    <path d="M781 55 C844 55 833 191 773 183 C713 174 715 54 781 55Z M780 83 C750 78 747 155 773 154 C796 153 808 86 780 83Z"/>
+    <path d="M827 63 L906 39 L914 69 L895 74 Q907 113 905 140 C903 195 851 210 820 165 L840 140 Q874 183 871 132 Q869 102 862 83 L836 91Z"/>
+   </g>
+   <g id="ringer">
+     <path d="M12 9 H74 L72 20 H10Z" fill="#783225" stroke="#4b2723" stroke-width="3"/>
+     <path d="M7 5 L74 4 L77 13 L3 15Z" fill="#ff5742" stroke="#53231d" stroke-width="3"/>
+   </g>
+ </defs>
+ <g stroke-linejoin="round" stroke-linecap="round">
+  <g stroke="#542721" stroke-width="4">
+   <use href="#letras" x="5" y="9" fill="#87241c"/>
+   <use href="#letras" x="2.5" y="5" fill="#99211b" stroke-width="3"/>
+   <use href="#letras" fill="url(#tinta)" stroke-width="3.3"/>
+  </g>
+  <g fill="none" stroke="#ffafa0" stroke-width="3.4">
+   <path d="M36 102Q44 67 72 66 M35 111l-.4 3 M151 93Q155 82 171 76 M244 72q23-3 39 5 M344 80l-1 35 M343 125l-.2 6 M390 107q8-30 33-32 M491 115Q492 81 516 76 M628 68q26-13 51-10 M635 85l4 26 M746 92q9-27 31-27 M840 69l56-17"/>
+  </g>
+  <g transform="translate(6 6) rotate(-23 47 44)">
+    <path d="M26 50 Q21 12 39 11 Q62 7 59 48Z" fill="url(#vidrio)" stroke="#542721" stroke-width="3"/>
+    <path d="M34 34V26 Q34 21 39 20" fill="none" stroke="#ffb5a2" stroke-width="3"/>
+    <use href="#ringer" transform="translate(13 40) scale(.74 .68)"/>
+  </g>
+  <g transform="rotate(10 973 122)" stroke="#552620" stroke-width="3.5">
+   <path d="M930 152 L995 152 L991 176 L932 177Z" fill="#72251e"/>
+   <path d="M927 158L994 153L997 167L925 172Z" fill="#f54231"/>
+   <path d="M917 107 C918 35 1023 34 1025 105 Q1028 144 995 163 Q947 183 922 139 Q915 122 917 107Z" fill="#8b221d"/>
+   <circle cx="966" cy="106" r="52" fill="url(#vidrio)"/>
+   <circle cx="966" cy="106" r="13" fill="#fff3db"/>
+   <path d="M927 99Q932 73 956 68 M964 67l3 0" fill="none" stroke="#ffb4a1" stroke-width="5"/>
+   <path d="M1015 83L1029 74L1042 91L1024 98Z" fill="#714137"/>
+   <path d="M1034 69L1044 81L1040 89L1026 75Z" fill="#fa4a35"/>
+  </g>
+  <g fill="none" stroke="#493028" stroke-width="3.6">
+   <path d="M11 45L1 40 M21 29L10 15 M86 26L91 12 M96 35L107 27 M8 119Q4 128 8 141 M15 155L18 163 M51 215L63 220 M64 226L81 230 M205 9L217 23 M218 7L225 16 M168 201Q179 206 189 201 M393 192L405 198 M411 202L422 204 M556 212L566 206 M615 162L620 191 M694 29L708 36 M809 54L816 61 M856 201L871 204 M935 45L928 31 M948 36L946 14 M991 33L1004 9 M1007 45L1028 26 M1042 57L1052 54 M1037 139L1051 136 M1013 173L1025 184 M959 191L964 206"/>
+  </g>
+  <path d="M564 58l4-22 8 17 16-10-6 21" fill="none" stroke="#f03e2d" stroke-width="4"/>
+ </g>
+</svg>

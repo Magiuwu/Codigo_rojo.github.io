@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f1e7">
+  <title>Código Rojo · Inés Donate Álvarez</title>
+  <meta name="description" content="Hojea una selección de páginas de Código Rojo, un cuento ilustrado de Inés Donate Álvarez sobre el acoso escolar.">
+  <link rel="icon" type="image/svg+xml" href="assets/avion.svg">
+  <link rel="preload" href="assets/titulo.svg" as="image">
+  <link rel="preload" href="assets/caveat.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="estilo.css">
+  <script defer src="libro.js"></script>
+</head>
+<body>
+  <dialog id="rotateGate" class="rotation-gate" aria-labelledby="rotateTitle" aria-describedby="rotateText">
+    <div class="rotation-message">
+      <div class="rotate-device" aria-hidden="true"><span></span></div>
+      <h2 id="rotateTitle">Gira tu dispositivo</h2>
+      <p id="rotateText">Para hojear Código Rojo, pon la pantalla en horizontal.</p>
+    </div>
+  </dialog>
+
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-book" viewBox="0 0 42 38">
+      <path d="M21 15C17 11 11 9 3 10v21c7-1 13 0 18 4 5-4 12-5 18-4V10c-8-1-14 1-18 5v20M8 16c3 0 6 1 8 2m-8 4 8 2m10-6 8-2m-8 8 8-2M21 2v5m-9-3 3 4m15-4-3 4" stroke-width="2.5"/>
+    </symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24">
+      <rect x="3.1" y="3.1" width="6.8" height="6.8" rx="1.5"/><rect x="14.1" y="3.1" width="6.8" height="6.8" rx="1.5"/>
+      <rect x="3.1" y="14.1" width="6.8" height="6.8" rx="1.5"/><rect x="14.1" y="14.1" width="6.8" height="6.8" rx="1.5"/>
+    </symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24">
+      <path d="M3 9h3.5L12 4.5v15L6.5 15H3ZM15.7 8.6a5.1 5.1 0 0 1 0 6.8M18.5 5.5a9.3 9.3 0 0 1 0 13"/>
+    </symbol>
+    <symbol id="i-muted" viewBox="0 0 24 24">
+      <path d="M3 9h3.5L12 4.5v15L6.5 15H3Zm13 1 5 5m0-5-5 5"/>
+    </symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+    <symbol id="i-shrink" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4M4 15h5v5m6 0v-5h5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" stroke-width="2.5"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" stroke-width="2.5"/></symbol>
+    <symbol id="i-restart" viewBox="0 0 24 24"><path d="M4 10a8.6 8.6 0 1 1 .7 6M4 4.5V10h5.5"/></symbol>
+  </svg>
+
+  <div class="desk" aria-hidden="true">
+    <div class="flight">
+      <svg viewBox="0 0 420 340" fill="none">
+        <path d="M-50 320C62 343 203 207 117 197C47 190 96 367 239 174" stroke="currentColor" stroke-width="3.2" stroke-dasharray="9 12" stroke-linecap="round"/>
+      </svg>
+      <img src="assets/avion.svg" alt="">
+    </div>
+    <div class="stars">
+      <svg viewBox="0 0 168 144" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M31 65 64 67 83 36 85 71 116 81 86 92 83 124 64 99 32 111 50 86Z"/>
+        <path d="M90 71 116 83 86 93 83 121 M66 68 82 39" stroke-width="1.5"/>
+        <path d="M42 70 53 73M47 70 68 79M55 71 99 87M71 72 105 82M73 67 80 70M76 61 80 62M55 81 84 92M56 87 80 97 M52 92 80 102M48 99 59 96M74 106 80 109" stroke="#dc4134" stroke-width="3.2" opacity=".82"/>
+        <path d="M116 24q16 4 24-19-3 22 17 26-18-1-23 19 1-22-18-26ZM3 44q13-2 14-17 1 15 13 18-13 1-15 17 0-15-12-18Z" stroke-width="2.9"/>
+        <path d="m111 109 15 10m-21-1 7 14m-18-9 1 12" stroke-width="3"/>
+      </svg>
+    </div>
+    <img class="paper-ball" src="assets/bola-papel.png" alt="">
+    <div class="drawing">
+      <svg viewBox="0 0 150 136" fill="none" stroke="#d53023" stroke-width="4" stroke-linecap="round">
+        <path d="M123 105C97 103 34 85 40 53 44 31 69 36 84 61 86 36 111 22 123 40 134 57 112 96 114 106" />
+        <path d="M114 105C95 106 49 84 42 64 32 36 61 25 86 60 93 26 126 23 126 53 126 69 114 87 114 100" stroke-width="2.5" opacity=".7"/>
+        <path d="M22 51 9 47 M27 36l-9-10M43 25l-4-14" stroke-width="3.4"/>
+      </svg>
+      <img src="assets/lapiz.svg" alt="">
+    </div>
+  </div>
+
+  <header>
+    <button class="about" id="about" aria-haspopup="dialog">
+      <svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>
+      <span>Sobre el libro</span>
+    </button>
+    <div class="tools">
+      <button class="round" id="pages" aria-label="Ver páginas" title="Ver páginas" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></button>
+      <button class="round" id="sound" aria-label="Sonido al pasar página" aria-pressed="true" title="Silenciar páginas"><svg class="icon" aria-hidden="true"><use href="#i-sound"/></svg></button>
+      <button class="round" id="fullscreen" aria-label="Pantalla completa" title="Pantalla completa"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button>
+    </div>
+  </header>
+
+  <main>
+    <h1 class="sr">Código Rojo, de Inés Donate Álvarez</h1>
+    <section class="reader" aria-label="Libro interactivo">
+      <div class="book" id="book">
+        <div class="stack left-stack" id="leftStack" aria-hidden="true"></div>
+        <div class="stack right-stack" aria-hidden="true"></div>
+        <div id="layers" aria-hidden="true">
+          <div class="leaf cover" id="cover">
+            <img class="lettering" src="assets/titulo.svg" alt="">
+            <span class="byline">Inés Donate Álvarez</span>
+          </div>
+        </div>
+        <button id="back" class="hit" aria-label="Retroceder" aria-keyshortcuts="ArrowLeft" hidden></button>
+        <button id="turn" class="hit" aria-label="Abrir Código Rojo" aria-describedby="description" aria-keyshortcuts="ArrowRight ArrowLeft Home End"></button>
+      </div>
+      <div class="under">
+        <button class="invite" id="start">
+          <span>Pulsa para abrir</span>
+          <svg class="underline" viewBox="0 0 185 15" fill="none" aria-hidden="true"><path d="M3 11Q75 -1 181 6Q103 5 66 13" stroke="currentColor" stroke-linecap="round" stroke-width="3"/></svg>
+          <svg class="pointer" viewBox="0 0 88 61" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2" aria-hidden="true"><path d="M4 43C27 61 64 54 68 7M51 22 69 5Q74 16 81 25"/></svg>
+        </button>
+        <nav class="navigation" aria-label="Navegar por el libro" hidden>
+          <button class="round" id="prev" aria-label="Página anterior" title="Página anterior"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg></button>
+          <span id="counter"></span>
+          <button class="round" id="next" aria-label="Página siguiente" title="Página siguiente"><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button>
+        </nav>
+      </div>
+    </section>
+    <p class="sr" id="description" aria-live="polite" aria-atomic="true">Portada de Código Rojo. Selección de páginas ilustradas. Puedes usar las teclas de dirección.</p>
+  </main>
+
+  <dialog id="info" aria-labelledby="info-title">
+    <form method="dialog"><button class="round close" aria-label="Cerrar"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></form>
+    <div class="intro">
+      <img class="photo" src="assets/instalacion.jpg" alt="El ejemplar impreso de Código Rojo sobre un pupitre rodeado de aviones y bolas de papel rojo.">
+      <div class="text">
+        <h2 id="info-title">Código Rojo</h2>
+        <p class="credit">Texto e ilustraciones de Inés Donate Álvarez</p>
+        <p>Sofía quiere ser una superheroína. Cuando ve que un compañero necesita ayuda, se le ocurre un juego en el que puede participar toda la clase. Solo hace falta un objeto rojo.</p>
+        <p>Este cuento ilustrado invita a los niños y niñas de primaria a hablar del acoso escolar y a descubrir cómo pueden actuar juntos.</p>
+        <p class="note">Esta muestra reúne tres páginas del libro original de 32 páginas. La portada es una recreación provisional.</p>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="index" aria-labelledby="index-title">
+    <form method="dialog"><button class="round close" aria-label="Cerrar"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></form>
+    <h2 id="index-title">Páginas de muestra</h2>
+    <div id="thumbs"></div>
+  </dialog>
+</body>
+</html>
