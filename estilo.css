@@ -288,3 +288,46 @@ body.reading .tools{flex-direction:row}
  body>header,body>main,body>.desk,body>dialog:not(#rotateGate){visibility:hidden!important;pointer-events:none!important}
 }
 @media(prefers-reduced-motion:reduce){.rotate-device{animation:none;transform:rotate(-90deg)}}
+
+/* Cubiertas originales: imagen completa y sin recrear sus letras. */
+.real-cover{background:#fff}
+.real-cover::before{display:none}
+.real-cover>img{width:100%;height:100%;object-fit:contain;background:#fff}
+.thumb:first-child img{padding:0;background:#fff}
+.back-cover .navigation{gap:16px}
+
+/* Pliegos divididos desde un único máster: encaje sin bandas ni desplazamientos. */
+.illustration>img{object-fit:fill;background:#fff}
+.verso.illustration::after,.recto.illustration::after{box-shadow:none;background:linear-gradient(to right,rgba(0,0,0,.48) 0%,rgba(0,0,0,.22) 1%,rgba(0,0,0,.07) 2.5%,transparent 4.2%)}
+.verso.illustration::after{transform:scaleX(-1)}
+
+.book{aspect-ratio:1754/1240}
+.reading .book{aspect-ratio:3508/1240}
+
+/* Pequeño lomo entre las dos páginas, sin afectar a las cubiertas cerradas. */
+.reading .book{--spine-gap:clamp(3px,.62cqw,9px)}
+.reading #layers::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:var(--spine-gap);transform:translateX(-50%);background:linear-gradient(90deg,#34291f 0%,#17130f 21%,#050505 50%,#17130f 79%,#34291f 100%);box-shadow:none;pointer-events:none;z-index:0}
+.reading #layers>.verso{right:calc(50% + var(--spine-gap)/2);width:calc(50% - var(--spine-gap)/2)}
+.reading #layers>.recto{left:calc(50% + var(--spine-gap)/2);width:calc(50% - var(--spine-gap)/2)}
+.reading .left-stack{right:calc(50% + var(--spine-gap)/2)}
+.reading .right-stack{left:calc(50% + var(--spine-gap)/2)}
+.reading .turning .leaf{left:calc(var(--spine-gap)/2);width:calc(100% - var(--spine-gap)/2)}
+
+/* El pañuelo de regalo se incorpora a la hoja 32, sin alterar su ilustración. */
+.scarf-gift{position:absolute;left:12%;top:14%;width:40%;height:39%;display:grid;place-items:center;pointer-events:none}
+.scarf-gift img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(.15cqw .38cqw .28cqw #4f191d45);transform:rotate(-8deg);transform-origin:49% 23%;transition:transform .35s ease}
+.scarf-hit{position:absolute;z-index:4;left:calc(56% + var(--spine-gap)*.44);top:14%;width:calc(20% - var(--spine-gap)*.2);height:39%;border-radius:8%;cursor:grab}
+.scarf-hit:active{cursor:grabbing}
+@keyframes scarf-sway{0%,100%{transform:rotate(-8deg)}25%{transform:translateY(-2%) rotate(-3deg) skewX(2deg)}65%{transform:translateY(-.5%) rotate(-11deg) skewX(-1.6deg)}}
+@media (hover:hover) and (pointer:fine){.book:has(.scarf-hit:hover) .scarf-gift img{animation:scarf-sway 1.3s ease-in-out infinite}}
+.book.scarf-tapped .scarf-gift img,.book:has(.scarf-hit:focus-visible) .scarf-gift img{animation:scarf-sway 1.3s ease-in-out}
+@media(prefers-reduced-motion:reduce){.book .scarf-gift img{animation:none!important;transition:none}}
+
+.text .copyright{font-size:.86rem;line-height:1.55;color:#61534e;margin:16px 0 0;padding-top:12px;border-top:1px solid #d5c6b6}
+.text .copyright strong{display:block;color:#8b201c;font-weight:800;margin-bottom:5px}
+.text .copyright span{display:block}
+
+#info{width:min(90vw,540px)}
+.copyright-panel{padding:10px 0 4px}
+.copyright-panel h2{margin:0 40px 12px 0}
+.copyright-panel .copyright{font-size:1rem;line-height:1.55}

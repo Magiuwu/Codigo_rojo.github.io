@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f6f1e7">
   <title>Código Rojo · Inés Donate Álvarez</title>
-  <meta name="description" content="Hojea una selección de páginas de Código Rojo, un cuento ilustrado de Inés Donate Álvarez sobre el acoso escolar.">
+  <meta name="description" content="Hojea Código Rojo, el cuento ilustrado de Inés Donate Álvarez sobre el acoso escolar.">
   <link rel="icon" type="image/svg+xml" href="assets/avion.svg">
-  <link rel="preload" href="assets/titulo.svg" as="image">
+  <link rel="preload" href="assets/portada.jpg" as="image">
   <link rel="preload" href="assets/caveat.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="estilo.css">
   <script defer src="libro.js"></script>
@@ -72,8 +72,8 @@
 
   <header>
     <button class="about" id="about" aria-haspopup="dialog">
-      <svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>
-      <span>Sobre el libro</span>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5a5 5 0 1 0 0 7"/></svg>
+      <span>Copyright</span>
     </button>
     <div class="tools">
       <button class="round" id="pages" aria-label="Ver páginas" title="Ver páginas" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></button>
@@ -89,12 +89,12 @@
         <div class="stack left-stack" id="leftStack" aria-hidden="true"></div>
         <div class="stack right-stack" aria-hidden="true"></div>
         <div id="layers" aria-hidden="true">
-          <div class="leaf cover" id="cover">
-            <img class="lettering" src="assets/titulo.svg" alt="">
-            <span class="byline">Inés Donate Álvarez</span>
+          <div class="leaf cover real-cover" id="cover">
+            <img src="assets/portada.jpg" alt="">
           </div>
         </div>
         <button id="back" class="hit" aria-label="Retroceder" aria-keyshortcuts="ArrowLeft" hidden></button>
+        <button id="scarfHit" class="scarf-hit" aria-label="Mover el pañuelo rojo de regalo" hidden></button>
         <button id="turn" class="hit" aria-label="Abrir Código Rojo" aria-describedby="description" aria-keyshortcuts="ArrowRight ArrowLeft Home End"></button>
       </div>
       <div class="under">
@@ -110,20 +110,14 @@
         </nav>
       </div>
     </section>
-    <p class="sr" id="description" aria-live="polite" aria-atomic="true">Portada de Código Rojo. Selección de páginas ilustradas. Puedes usar las teclas de dirección.</p>
+    <p class="sr" id="description" aria-live="polite" aria-atomic="true">Portada de Código Rojo. Libro ilustrado completo. Puedes usar las teclas de dirección.</p>
   </main>
 
   <dialog id="info" aria-labelledby="info-title">
     <form method="dialog"><button class="round close" aria-label="Cerrar"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></form>
-    <div class="intro">
-      <img class="photo" src="assets/instalacion.jpg" alt="El ejemplar impreso de Código Rojo sobre un pupitre rodeado de aviones y bolas de papel rojo.">
-      <div class="text">
-        <h2 id="info-title">Código Rojo</h2>
-        <p class="credit">Texto e ilustraciones de Inés Donate Álvarez</p>
-        <p>Sofía quiere ser una superheroína. Cuando ve que un compañero necesita ayuda, se le ocurre un juego en el que puede participar toda la clase. Solo hace falta un objeto rojo.</p>
-        <p>Este cuento ilustrado invita a los niños y niñas de primaria a hablar del acoso escolar y a descubrir cómo pueden actuar juntos.</p>
-        <p class="note">Esta muestra reúne tres páginas del libro original de 32 páginas. La portada es una recreación provisional.</p>
-      </div>
+    <div class="copyright-panel text">
+      <h2 id="info-title">Copyright</h2>
+      <p class="copyright"><strong>&copy; 2026 In&eacute;s Donate &Aacute;lvarez. Todos los derechos reservados.</strong><span>Queda prohibida la reproducci&oacute;n, copia, publicaci&oacute;n o distribuci&oacute;n total o parcial de esta obra, incluidos sus textos e ilustraciones, sin la autorizaci&oacute;n expresa de su autora.</span></p>
     </div>
   </dialog>
   <dialog id="index" aria-labelledby="index-title">

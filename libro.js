@@ -2,10 +2,44 @@
 
 // La portada ocupa la posición 0. Las imágenes se muestran completas, sin recortes.
 const pages = [
-  { title: 'Portada', src: 'assets/titulo.svg', text: 'Código Rojo, de Inés Donate Álvarez. Selección de páginas ilustradas.' },
-  { title: 'Muestra 1', src: 'assets/muestra-1.jpg', text: 'Hola, me llamo Sofía y desde hace unas semanas soy una superheroína. Pero no como todos estáis pensando… Sofía saluda e imagina que vuela con una capa roja.' },
-  { title: 'Muestra 2', src: 'assets/muestra-2.jpg', text: 'Darío paró y todos me miraron muy sorprendidos, es como si realmente… Sofía alza su pañuelo rojo en el patio.' },
-  { title: 'Muestra 3', src: 'assets/muestra-3.jpg', text: 'No hace falta llevar capa, volar o tener superpoderes para salvar el mundo. Sofía sonríe y levanta el pañuelo.' }
+  {"title":"Portada","src":"assets/portada.jpg","text":"Código Rojo, de Inés Donate Álvarez."},
+  {"title":"Guarda inicial","src":"assets/pagina-01.jpg","text":""},
+  {"title":"Guarda inicial","src":"assets/pagina-02.jpg","text":""},
+  {"title":"Página en blanco","src":"assets/pagina-03.jpg","text":""},
+  {"title":"Portadilla","src":"assets/pagina-04.jpg","text":""},
+  {"title":"Página 5","src":"assets/pagina-05.jpg","text":""},
+  {"title":"Página 6","src":"assets/pagina-06.jpg","text":""},
+  {"title":"Página 7","src":"assets/pagina-07.jpg","text":""},
+  {"title":"Página 8","src":"assets/pagina-08.jpg","text":""},
+  {"title":"Página 9","src":"assets/pagina-09.jpg","text":""},
+  {"title":"Página 10","src":"assets/pagina-10.jpg","text":""},
+  {"title":"Página 11","src":"assets/pagina-11.jpg","text":""},
+  {"title":"Página 12","src":"assets/pagina-12.jpg","text":""},
+  {"title":"Página 13","src":"assets/pagina-13.jpg","text":""},
+  {"title":"Página 14","src":"assets/pagina-14.jpg","text":""},
+  {"title":"Página 15","src":"assets/pagina-15.jpg","text":""},
+  {"title":"Página 16","src":"assets/pagina-16.jpg","text":""},
+  {"title":"Página 17","src":"assets/pagina-17.jpg","text":""},
+  {"title":"Página 18","src":"assets/pagina-18.jpg","text":""},
+  {"title":"Página 19","src":"assets/pagina-19.jpg","text":""},
+  {"title":"Página 20","src":"assets/pagina-20.jpg","text":""},
+  {"title":"Página 21","src":"assets/pagina-21.jpg","text":""},
+  {"title":"Página 22","src":"assets/pagina-22.jpg","text":""},
+  {"title":"Página 23","src":"assets/pagina-23.jpg","text":""},
+  {"title":"Página 24","src":"assets/pagina-24.jpg","text":""},
+  {"title":"Página 25","src":"assets/pagina-25.jpg","text":""},
+  {"title":"Página 26","src":"assets/pagina-26.jpg","text":""},
+  {"title":"Página 27","src":"assets/pagina-27.jpg","text":""},
+  {"title":"Página 28","src":"assets/pagina-28.jpg","text":""},
+  {"title":"Página 29","src":"assets/pagina-29.jpg","text":""},
+  {"title":"Página 30","src":"assets/pagina-30.jpg","text":""},
+  {"title":"Página 31","src":"assets/pagina-31.jpg","text":""},
+  {"title":"Página 32","src":"assets/pagina-32.jpg","text":""},
+  {"title":"Página en blanco","src":"assets/pagina-33.jpg","text":""},
+  {"title":"Dedicatoria","src":"assets/pagina-34.jpg","text":""},
+  {"title":"Guarda final","src":"assets/pagina-35.jpg","text":""},
+  {"title":"Guarda final","src":"assets/pagina-36.jpg","text":""},
+  {"title":"Contraportada","src":"assets/contraportada.jpg","text":"Sinopsis del cuento."}
 ];
 const $ = id => document.getElementById(id);
 
@@ -70,42 +104,73 @@ function playPage(cover = true) {
   } catch { /* La lectura funciona también sin audio. */ }
 }
 
-// Cada pliego abierto contiene dos caras. Una guarda completa el último si es impar.
+// Cada pliego conserva exactamente sus dos caras originales: izquierda impar, derecha par.
 const back = $('back');
 const book = $('book');
-const spreadOf = page => Math.ceil(page / 2);
-const last = spreadOf(pages.length - 1);
+const scarfHit = $('scarfHit');
+let scarfTimer;
+scarfHit.addEventListener('click',()=>{
+  clearTimeout(scarfTimer);
+  book.classList.remove('scarf-tapped');
+  void book.offsetWidth;
+  book.classList.add('scarf-tapped');
+  scarfTimer = setTimeout(()=>book.classList.remove('scarf-tapped'),1350);
+});
+const interiorCount = pages.length - 2;
+const last = Math.ceil(interiorCount / 2) + 1;
+const isClosed = n => n === 0 || n === last;
+const spreadOf = page => page === 0 ? 0 : page === pages.length-1 ? last : Math.ceil(page / 2);
 function face(page, side) {
-  const hasArt = page < pages.length;
-  const node = element('leaf ' + side + (hasArt ? ' illustration' : ' endpaper'));
+  const node = element('leaf ' + side + ' illustration');
   const img = new Image();
   img.alt = '';
   img.draggable = false;
-  img.src = hasArt ? pages[page].src : document.querySelector('.flight img').getAttribute('src');
+  img.src = pages[page].src;
   node.append(img);
+  if (page === 32) {
+    const gift = element('scarf-gift');
+    const cloth = new Image();
+    cloth.src = 'assets/panuelo-regalo.png';
+    cloth.alt = '';
+    cloth.draggable = false;
+    gift.append(cloth);
+    node.append(gift);
+  }
   return node;
 }
+const backCover = element('leaf cover real-cover');
+const backImage = new Image();
+backImage.src = pages[pages.length-1].src;
+backImage.alt = '';
+backImage.draggable = false;
+backCover.append(backImage);
 function makeSpread(n) {
-  if (!n) return {right:cover};
-  return {left:face(2*n - 1, 'verso'), right:face(2*n,'recto')};
+  if (n === 0) return {right:cover};
+  if (n === last) return {left:backCover};
+  const leftPage = 2*n - 1;
+  const rightPage = 2*n;
+  return {left:face(leftPage,'verso'), right:face(Math.min(interiorCount,rightPage),'recto')};
 }
 let visible = makeSpread(0);
 function syncControls() {
-  const end = current === last;
-  const opened = current > 0;
+  const opened = !isClosed(current);
+  const onBack = current === last;
   document.body.classList.toggle('reading',opened);
-  $('start').hidden = opened;
-  nav.hidden = !opened;
+  document.body.classList.toggle('back-cover',onBack);
+  $('start').hidden = current !== 0;
+  nav.hidden = current === 0;
   back.hidden = !opened;
+  scarfHit.hidden = current !== spreadOf(32);
   const first = 2*current - 1;
-  $('counter').textContent = first + (first+1<pages.length ? '–' + (first+1) : '') + ' / ' + (pages.length-1);
-  $('description').textContent = (opened ? pages.slice(first,first+2) : [pages[0]])
-    .map(p=>p.title+'. '+p.text).join(' ');
-  const nextText = end ? 'Volver a la portada' : 'Pasar página';
-  const prevText = current === 1 ? 'Volver a la portada' : 'Página anterior';
-  turn.setAttribute('aria-label',opened ? nextText : 'Abrir Código Rojo');
-  back.setAttribute('aria-label', prevText);
-  icon($('next'),end ? 'restart' : 'next',nextText);
+  const second = Math.min(interiorCount,2*current);
+  $('counter').textContent = onBack ? 'Contraportada' : (opened ? first + (first!==second ? '–'+second : '') + ' / ' + interiorCount : 'Portada');
+  $('description').textContent = (onBack ? [pages[pages.length-1]] : opened ? pages.slice(first,second+1) : [pages[0]])
+    .map(p=>p.title+(p.text ? '. '+p.text : '')).join(' ');
+  const nextText = onBack ? 'Volver a la portada' : current === last-1 ? 'Cerrar el libro' : 'Pasar página';
+  const prevText = current === 1 ? 'Volver a la portada' : onBack ? 'Abrir por el final' : 'Página anterior';
+  turn.setAttribute('aria-label',current === 0 ? 'Abrir Código Rojo' : nextText);
+  back.setAttribute('aria-label',prevText);
+  icon($('next'),onBack ? 'restart' : 'next',nextText);
   $('prev').setAttribute('aria-label',prevText);
   $('prev').title = prevText;
   Array.from($('thumbs').children).forEach((item,i)=>{
@@ -118,10 +183,11 @@ async function flip(before, after, forward) {
   const earlier = forward ? before : after;
   const later = forward ? after : before;
   const opening = !earlier.left;
+  const closing = !later.right;
   const animations = [];
   const overlays = [];
   const sheet = element('turning');
-  const options = {duration:opening?860:760, direction:forward?'normal':'reverse',
+  const options = {duration:opening||closing?860:760, direction:forward?'normal':'reverse',
     fill:'both',easing:'cubic-bezier(.36,.08,.28,.98)'};
   const move = (node,keyframes)=>{
     const animation=node.animate(keyframes,options);
@@ -154,9 +220,19 @@ async function flip(before, after, forward) {
         {transform:'scaleX(1)',opacity:1}
       ]);
     }
+    if (closing) {
+      document.body.classList.remove('reading');
+      const closed = book.getBoundingClientRect();
+      document.body.classList.add('reading');
+      const spread = book.getBoundingClientRect();
+      const scale = 2 * closed.width / spread.width;
+      const dy = closed.top + closed.height/2 - spread.top - spread.height/2;
+      move(book,[{transform:'translate(0,0) scale(1)'},{transform:'translate(' + (closed.width/2) + 'px,' + dy + 'px) scale(' + scale + ')'}]);
+      backCover.classList.add('verso');
+    }
     sheet.append(earlier.right,later.left);
-    layers.replaceChildren(...(opening?[]:[earlier.left]),later.right,sheet);
-    lighting(later.right,'veil',[.95,.58,.04,0,0]);
+    layers.replaceChildren(...(opening?[]:[earlier.left]),...(closing?[]:[later.right]),sheet);
+    if (later.right) lighting(later.right,'veil',[.95,.58,.04,0,0]);
     if (earlier.left) lighting(earlier.left,'veil',[0,0,.03,.43,.75]);
     lighting(earlier.right,'gloss',[0,.12,.58,.15,0]);
     lighting(later.left,'gloss',[0,.12,.55,.13,0]);
@@ -171,22 +247,26 @@ async function flip(before, after, forward) {
   } finally {
     animations.forEach(a=>a.cancel());
     overlays.forEach(n=>n.remove());
+    if (closing) backCover.classList.remove('verso');
   }
 }
 async function show(index) {
   if (busy || index === current || index > last || index < 0) return;
   busy = true;
+  scarfHit.hidden = true;
+  clearTimeout(scarfTimer);
+  book.classList.remove('scarf-tapped');
   const dest = makeSpread(index);
   const fixFocus = $('start') === document.activeElement ||
     (index === 0 && (nav.contains(document.activeElement) || document.activeElement===back));
-  playPage(current === 0 || index === 0);
+  playPage(isClosed(current) || isClosed(index));
   try {
     await Promise.all(Object.values(dest).map(side=>{
       const img = side.querySelector('img');
       if (img.decode) return img.decode().catch(()=>{});
     }));
     $('start').hidden = true;
-    if (!reduce.matches && book.animate) await flip(visible,dest,index>current);
+    if (!reduce.matches && book.animate && !(isClosed(current) && isClosed(index))) await flip(visible,dest,index>current);
   } finally {
     current=index;
     visible=dest;
